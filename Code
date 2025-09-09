@@ -1,0 +1,21 @@
+CREATE TABLE Lecturer (
+    LecturerID INT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE Claim (
+    ClaimID INT PRIMARY KEY,
+    LecturerID INT,
+    ClaimDate DATE,
+    Amount DECIMAL(10,2),
+    Status VARCHAR(20),
+    FOREIGN KEY (LecturerID) REFERENCES Lecturer(LecturerID)
+);
+
+CREATE TABLE SupportingDocument (
+    DocumentID INT PRIMARY KEY,
+    ClaimID INT,
+    FileName VARCHAR(100),
+    FOREIGN KEY (ClaimID) REFERENCES Claim(ClaimID)
+);
